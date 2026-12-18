@@ -1,0 +1,202 @@
+{
+    "$schema": "https://raw.githubusercontent.com/cavi-au/Consent-O-Matic/master/rules.schema.json",
+    "consentmanager.net (shadow DOM)": {
+        "detectors": [
+            {
+                "presentMatcher": [
+                    {
+                        "type": "css",
+                        "parent": {
+                            "selector": "#cmpwrapper"
+                        },
+                        "target": {
+                            "selector": "#cmpbox"
+                        }
+                    }
+                ],
+                "showingMatcher": [
+                    {
+                        "type": "css",
+                        "parent": {
+                            "selector": "#cmpwrapper"
+                        },
+                        "target": {
+                            "selector": "#cmpbox",
+                            "displayFilter": true
+                        }
+                    }
+                ]
+            }
+        ],
+        "methods": [
+            {
+                "name": "HIDE_CMP",
+                "action": {
+                    "type": "hide",
+                    "target": {
+                        "selector": "#cmpwrapper"
+                    }
+                }
+            },
+            {
+                "name": "OPEN_OPTIONS",
+                "action": {
+                    "type": "list",
+                    "actions": [
+                        {
+                            "type": "ifcss",
+                            "parent": {
+                                "selector": "#cmpwrapper"
+                            },
+                            "target": {
+                                "selector": "a.cmptogglelink[data-cmp-vendor='-1']"
+                            },
+                            "falseAction": {
+                                "type": "ifcss",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "#cmpbox .cmpboxbtncustom"
+                                },
+                                "trueAction": {
+                                    "type": "click",
+                                    "parent": {
+                                        "selector": "#cmpwrapper"
+                                    },
+                                    "target": {
+                                        "selector": "#cmpbox .cmpboxbtncustom"
+                                    }
+                                },
+                                "falseAction": {
+                                    "type": "click",
+                                    "parent": {
+                                        "selector": "#cmpwrapper"
+                                    },
+                                    "target": {
+                                        "selector": "#cmpbox .cmpmorelink"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "waitcss",
+                            "parent": {
+                                "selector": "#cmpwrapper"
+                            },
+                            "target": {
+                                "selector": "a.cmptogglelink[data-cmp-vendor='-1']"
+                            },
+                            "retries": 20,
+                            "waitTime": 250
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "DO_CONSENT",
+                "action": {
+                    "type": "consent",
+                    "consents": [
+                        {
+                            "type": "A",
+                            "matcher": {
+                                "type": "css",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c53'][aria-checked='true']"
+                                }
+                            },
+                            "toggleAction": {
+                                "type": "click",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c53']"
+                                }
+                            }
+                        },
+                        {
+                            "type": "B",
+                            "matcher": {
+                                "type": "css",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c54'][aria-checked='true']"
+                                }
+                            },
+                            "toggleAction": {
+                                "type": "click",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c54']"
+                                }
+                            }
+                        },
+                        {
+                            "type": "F",
+                            "matcher": {
+                                "type": "css",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c52'][aria-checked='true']"
+                                }
+                            },
+                            "toggleAction": {
+                                "type": "click",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c52']"
+                                }
+                            }
+                        },
+                        {
+                            "type": "X",
+                            "matcher": {
+                                "type": "css",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c56'][aria-checked='true']"
+                                }
+                            },
+                            "toggleAction": {
+                                "type": "click",
+                                "parent": {
+                                    "selector": "#cmpwrapper"
+                                },
+                                "target": {
+                                    "selector": "a.cmptogglelink[data-cmp-vendor='-1'][data-cmp-purpose='c56']"
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "SAVE_CONSENT",
+                "action": {
+                    "type": "click",
+                    "parent": {
+                        "selector": "#cmpwrapper"
+                    },
+                    "target": {
+                        "selector": "#cmpbox .cmpboxbtnyescustomchoices"
+                    }
+                }
+            }
+        ]
+    }
+}
