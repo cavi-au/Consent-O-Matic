@@ -1,0 +1,91 @@
+{
+    "$schema": "https://raw.githubusercontent.com/cavi-au/Consent-O-Matic/master/rules.schema.json",
+    "mavplusz.hu": {
+        "detectors": [
+            {
+                "presentMatcher": [
+                    {
+                        "type": "url",
+                        "url": [
+                            "mavplusz.hu"
+                        ]
+                    },
+                    {
+                        "type": "css",
+                        "target": {
+                            "selector": "[data-testid='cookie-banner']"
+                        }
+                    }
+                ],
+                "showingMatcher": [
+                    {
+                        "type": "css",
+                        "target": {
+                            "selector": "[data-testid='cookie-banner']",
+                            "displayFilter": true
+                        }
+                    }
+                ]
+            }
+        ],
+        "methods": [
+            {
+                "name": "HIDE_CMP"
+            },
+            {
+                "action": {
+                    "type": "list",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "target": {
+                                "selector": "[data-testid='cookie-edit-button']"
+                            }
+                        },
+                        {
+                            "type": "waitcss",
+                            "target": {
+                                "selector": "[data-testid='statistical-cookie-switch']"
+                            },
+                            "retries": 10,
+                            "waitTime": 200
+                        }
+                    ]
+                },
+                "name": "OPEN_OPTIONS"
+            },
+            {
+                "action": {
+                    "type": "consent",
+                    "consents": [
+                        {
+                            "matcher": {
+                                "type": "css",
+                                "target": {
+                                    "selector": "[data-testid='statistical-cookie-switch'] [aria-checked='true']"
+                                }
+                            },
+                            "toggleAction": {
+                                "type": "click",
+                                "target": {
+                                    "selector": "[data-testid='statistical-cookie-switch'] [role='checkbox']"
+                                }
+                            },
+                            "type": "B"
+                        }
+                    ]
+                },
+                "name": "DO_CONSENT"
+            },
+            {
+                "action": {
+                    "type": "click",
+                    "target": {
+                        "selector": "[data-testid='cookie-acknowledge-button']"
+                    }
+                },
+                "name": "SAVE_CONSENT"
+            }
+        ]
+    }
+}
