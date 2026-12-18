@@ -45,7 +45,8 @@
                                     "FLERE MULIGHEDER",
                                     "Paramétrer les cookies",
                                     "PIÙ OPZIONI",
-                                    "ΠΕΡΙΣΣΟΤΕΡΕΣ ΕΠΙΛΟΓΕΣ"
+                                    "ΠΕΡΙΣΣΟΤΕΡΕΣ ΕΠΙΛΟΓΕΣ",
+                                    "TOVÁBBI LEHETŐSÉGEK"
                                 ]
                             }
                         }
@@ -92,7 +93,10 @@
                                                 "Scansione attiva delle caratteristiche del dispositivo ai fini dell’identificazione",
                                                 "Αποθήκευση ή/και πρόσβαση στα δεδομένα μιας συσκευής",
                                                 "Χρήση ακριβών δεδομένων γεω-εντοπισμού",
-                                                "Ακριβής σάρωση χαρακτηριστικών συσκευής για αναγνώριση ταυτότητας"
+                                                "Ακριβής σάρωση χαρακτηριστικών συσκευής για αναγνώριση ταυτότητας",
+                                                "Információk tárolása és/vagy elérése egy eszközön",
+                                                "Pontos földrajzi helymeghatározási adatok felhasználása",
+                                                "Eszközök azonosítása aktívan kért információk alapján"
                                             ]
                                         },
                                         "trueAction": {
@@ -147,7 +151,11 @@
                                                 "Επιλογή βασικών διαφημίσεων",
                                                 "Δημιουργία προφίλ εξατομικευμένων διαφημίσεων",
                                                 "Επιλογή εξατομικευμένων διαφημίσεων",
-                                                "Μέτρηση απόδοσης διαφημίσεων"
+                                                "Μέτρηση απόδοσης διαφημίσεων",
+                                                "Korlátozott körű adatok felhasználása hirdetések kiválasztásához",
+                                                "Profilok létrehozása személyre szabott hirdetés érdekében",
+                                                "Profilok használata személyre szabott hirdetés kiválasztásához",
+                                                "A hirdetések teljesítményének mérése"
                                             ]
                                         },
                                         "trueAction": {
@@ -194,7 +202,11 @@
                                                 "Valutare le performance dei contenuti",
                                                 "Δημιουργία προφίλ εξατομικευμένου περιεχομένου",
                                                 "Επιλογή εξατομικευμένου περιεχομένου",
-                                                "Μέτρηση απόδοσης περιεχομένου"
+                                                "Μέτρηση απόδοσης περιεχομένου",
+                                                "Profilok létrehozása tartalom személyre szabásához",
+                                                "Profilok használata személyre szabott tartalom kiválasztásához",
+                                                "A tartalom teljesítményének mérése",
+                                                "Korlátozott körű adatok felhasználása tartalom kiválasztásához"
                                             ]
                                         },
                                         "trueAction": {
@@ -227,7 +239,8 @@
                                             "selector": ".qc-cmp2-list-item-title",
                                             "textFilter": [
                                                 "Applicare ricerche di mercato per generare approfondimenti sul pubblico",
-                                                "Πραγματοποίηση έρευνας αγοράς και άντληση πληροφοριών για το κοινό"
+                                                "Πραγματοποίηση έρευνας αγοράς και άντληση πληροφοριών για το κοινό",
+                                                "A közönségek megértése statisztikák vagy különböző forrásokból származó adatok kombinálásai révén"
                                             ]
                                         },
                                         "trueAction": {
@@ -263,7 +276,8 @@
                                                 "Udvikle og forbedre produkter",
                                                 "Développer et améliorer les produits",
                                                 "Sviluppare e perfezionare i prodotti",
-                                                "Δημιουργία και βελτίωση προϊόντων"
+                                                "Δημιουργία και βελτίωση προϊόντων",
+                                                "Szolgáltatások fejlesztése és tökéletesítése"
                                             ]
                                         },
                                         "trueAction": {
@@ -300,7 +314,8 @@
                                 "textFilter": [
                                     "Legitime interesser",
                                     "LEGITIMATE INTEREST",
-                                    "ΘΕΜΙΤΟ ΕΝΔΙΑΦΕΡΟΝ"
+                                    "ΘΕΜΙΤΟ ΕΝΔΙΑΦΕΡΟΝ",
+                                    "JOGOS ÉRDEK"
                                 ]
                             }
                         },
@@ -315,7 +330,8 @@
                                             "textFilter": [
                                                 "ACCEPT ALL",
                                                 "Fjern indsigelse",
-                                                "ΑΠΟΔΕΧΟΜΑΙ ΤΑ ΠΑΝΤΑ"
+                                                "ΑΠΟΔΕΧΟΜΑΙ ΤΑ ΠΑΝΤΑ",
+                                                "ÖSSZES ELFOGADÁSA"
                                             ]
                                         }
                                     },
@@ -326,7 +342,8 @@
                                             "textFilter": [
                                                 "OBJECT ALL",
                                                 "Gør indsigelse mod alt",
-                                                "ΑΠΟΡΡΙΠΤΩ ΤΑ ΠΑΝΤΑ"
+                                                "ΑΠΟΡΡΙΠΤΩ ΤΑ ΠΑΝΤΑ",
+                                                "TILTAKOZÁS AZ ÖSSZES ELLEN"
                                             ]
                                         }
                                     },
