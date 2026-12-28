@@ -26,7 +26,8 @@
                 "action": {
                     "type": "hide",
                     "target": {
-                        "selector": "html"
+                        "selector": "html",
+                        "iframeFilter": true
                     }
                 },
                 "name": "HIDE_CMP"
