@@ -15,7 +15,8 @@
                     {
                         "type": "css",
                         "target": {
-                            "selector": "#fast-cmp-container"
+                            "selector": "#fast-cmp-container",
+                            "displayFilter": true
                         }
                     }
                 ]
