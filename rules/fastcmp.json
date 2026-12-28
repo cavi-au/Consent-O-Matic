@@ -146,7 +146,7 @@
                                     {
                                         "type": "ifcss",
                                         "target": {
-                                            "selector": "[name='purposeConsents'][value='5'],[name='purposeConsents'][value='6']"
+                                            "selector": "[name='purposeConsents'][value='5'],[name='purposeConsents'][value='6'],[name='purposeConsents'][value='11']"
                                         },
                                         "trueAction": {
                                             "type": "consent",
