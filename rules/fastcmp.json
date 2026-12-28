@@ -71,9 +71,9 @@
                                             "consents": [
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeConsents]"
+                                                            "selector": "[name=purposeConsents] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -86,9 +86,9 @@
                                                 },
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeLegitimateInterests]"
+                                                            "selector": "[name=purposeLegitimateInterests] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -112,9 +112,9 @@
                                             "consents": [
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeConsents]"
+                                                            "selector": "[name=purposeConsents] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -127,9 +127,9 @@
                                                 },
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeLegitimateInterests]"
+                                                            "selector": "[name=purposeLegitimateInterests] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -153,9 +153,9 @@
                                             "consents": [
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeConsents]"
+                                                            "selector": "[name=purposeConsents] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -168,9 +168,9 @@
                                                 },
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeLegitimateInterests]"
+                                                            "selector": "[name=purposeLegitimateInterests] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -194,9 +194,9 @@
                                             "consents": [
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeConsents]"
+                                                            "selector": "[name=purposeConsents] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -209,9 +209,9 @@
                                                 },
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=purposeLegitimateInterests]"
+                                                            "selector": "[name=purposeLegitimateInterests] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -235,9 +235,9 @@
                                             "consents": [
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=specialFeatureOptins]"
+                                                            "selector": "[name=specialFeatureOptins] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
@@ -261,9 +261,9 @@
                                             "consents": [
                                                 {
                                                     "matcher": {
-                                                        "type": "checkbox",
+                                                        "type": "css",
                                                         "target": {
-                                                            "selector": "[name=specialFeatureOptins]"
+                                                            "selector": "[name=specialFeatureOptins] ~ span[aria-checked='true']"
                                                         }
                                                     },
                                                     "toggleAction": {
