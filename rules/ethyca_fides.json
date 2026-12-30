@@ -1,0 +1,441 @@
+{
+    "$schema": "https://raw.githubusercontent.com/cavi-au/Consent-O-Matic/master/rules.schema.json",
+    "Ethyca Fides": {
+        "detectors": [
+            {
+                "presentMatcher": [
+                    {
+                        "type": "css",
+                        "target": {
+                            "selector": "#fides-overlay"
+                        }
+                    }
+                ],
+                "showingMatcher": [
+                    {
+                        "type": "css",
+                        "target": {
+                            "selector": "#fides-banner"
+                        }
+                    }
+                ]
+            }
+        ],
+        "methods": [
+            {
+                "name": "HIDE_CMP",
+                "action": {
+                    "type": "hide",
+                    "target": {
+                        "selector": "#fides-overlay"
+                    }
+                }
+            },
+            {
+                "name": "OPEN_OPTIONS",
+                "action": {
+                    "type": "click",
+                    "target": {
+                        "selector": "#fides-manage-preferences-button"
+                    }
+                }
+            },
+            {
+                "name": "DO_CONSENT",
+                "action": {
+                    "type": "list",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "target": {
+                                "selector": "#fides-tab-purposes"
+                            }
+                        },
+                        {
+                            "type": "runmethod",
+                            "method": "DO_PURPOSES"
+                        },
+                        {
+                            "type": "click",
+                            "target": {
+                                "selector": "button.fides-radio-button",
+                                "textFilter": [
+                                    "Legitimate interest"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "runmethod",
+                            "method": "DO_PURPOSES"
+                        },
+                        {
+                            "type": "click",
+                            "target": {
+                                "selector": "#fides-tab-features"
+                            }
+                        },
+                        {
+                            "type": "consent",
+                            "consents": [
+                                {
+                                    "matcher": {
+                                        "type": "css",
+                                        "target": {
+                                            "selector": "input[aria-label='Use precise geolocation data'] ~ span",
+                                            "textFilter": [
+                                                "On"
+                                            ]
+                                        }
+                                    },
+                                    "toggleAction": {
+                                        "type": "click",
+                                        "target": {
+                                            "selector": "input[aria-label='Use precise geolocation data']"
+                                        }
+                                    },
+                                    "type": "X"
+                                },
+                                {
+                                    "matcher": {
+                                        "type": "css",
+                                        "target": {
+                                            "selector": "input[aria-label='Identify devices based on information actively requested'] ~ span",
+                                            "textFilter": [
+                                                "On"
+                                            ]
+                                        }
+                                    },
+                                    "toggleAction": {
+                                        "type": "click",
+                                        "target": {
+                                            "selector": "input[aria-label='Identify devices based on information actively requested']"
+                                        }
+                                    },
+                                    "type": "X"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "click",
+                            "target": {
+                                "selector": "#fides-tab-vendors"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "SAVE_CONSENT",
+                "action": {
+                    "type": "click",
+                    "target": {
+                        "selector": "#fides-save-button"
+                    }
+                }
+            },
+            {
+                "name": "DO_PURPOSES",
+                "custom": true,
+                "action": {
+                    "type": "runrooted",
+                    "target": {
+                        "selector": "#fides-panel-purposes"
+                    },
+                    "action": {
+                        "type": "consent",
+                        "consents": [
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Audience Measurement'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Audience Measurement']"
+                                    }
+                                },
+                                "type": "B"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Functional Cookies'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Functional Cookies']"
+                                    }
+                                },
+                                "type": "A"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Targeted Advertising'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Targeted Advertising']"
+                                    }
+                                },
+                                "type": "F"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Performance Cookies'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Performance Cookies']"
+                                    }
+                                },
+                                "type": "B"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Social Media Cookies'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Social Media Cookies']"
+                                    }
+                                },
+                                "type": "E"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Store and/or access information on a device'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Store and/or access information on a device']"
+                                    }
+                                },
+                                "type": "D"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Use limited data to select advertising'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Use limited data to select advertising']"
+                                    }
+                                },
+                                "type": "F"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Create profiles for personalised advertising'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Create profiles for personalised advertising']"
+                                    }
+                                },
+                                "type": "F"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Use profiles to select personalised advertising'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Use profiles to select personalised advertising']"
+                                    }
+                                },
+                                "type": "F"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Create profiles to personalise content'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Create profiles to personalise content']"
+                                    }
+                                },
+                                "type": "E"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Use profiles to select personalised content'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Use profiles to select personalised content']"
+                                    }
+                                },
+                                "type": "E"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Measure advertising performance'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Measure advertising performance']"
+                                    }
+                                },
+                                "type": "F"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Measure content performance'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Measure content performance']"
+                                    }
+                                },
+                                "type": "E"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Understand audiences through statistics or combinations of data from different sources'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Understand audiences through statistics or combinations of data from different sources']"
+                                    }
+                                },
+                                "type": "F"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Develop and improve services'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Develop and improve services']"
+                                    }
+                                },
+                                "type": "F"
+                            },
+                            {
+                                "matcher": {
+                                    "type": "css",
+                                    "target": {
+                                        "selector": "input[aria-label='Use limited data to select content'] ~ span",
+                                        "textFilter": [
+                                            "On"
+                                        ]
+                                    }
+                                },
+                                "toggleAction": {
+                                    "type": "click",
+                                    "target": {
+                                        "selector": "input[aria-label='Use limited data to select content']"
+                                    }
+                                },
+                                "type": "E"
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    }
+}
