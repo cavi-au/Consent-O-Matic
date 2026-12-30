@@ -46,6 +46,83 @@
                     "type": "list",
                     "actions": [
                         {
+                            "type": "consent",
+                            "consents": [
+                                {
+                                    "matcher": {
+                                        "type": "css",
+                                        "target": {
+                                            "selector": "input[name='targeting'] ~ span",
+                                            "textFilter": [
+                                                "On"
+                                            ]
+                                        }
+                                    },
+                                    "toggleAction": {
+                                        "type": "click",
+                                        "target": {
+                                            "selector": "input[name='targeting']"
+                                        }
+                                    },
+                                    "type": "F"
+                                },
+                                {
+                                    "matcher": {
+                                        "type": "css",
+                                        "target": {
+                                            "selector": "input[name='analytics'] ~ span",
+                                            "textFilter": [
+                                                "On"
+                                            ]
+                                        }
+                                    },
+                                    "toggleAction": {
+                                        "type": "click",
+                                        "target": {
+                                            "selector": "input[name='analytics']"
+                                        }
+                                    },
+                                    "type": "B"
+                                },
+                                {
+                                    "matcher": {
+                                        "type": "css",
+                                        "target": {
+                                            "selector": "input[name='marketing'] ~ span",
+                                            "textFilter": [
+                                                "On"
+                                            ]
+                                        }
+                                    },
+                                    "toggleAction": {
+                                        "type": "click",
+                                        "target": {
+                                            "selector": "input[name='marketing']"
+                                        }
+                                    },
+                                    "type": "F"
+                                },
+                                {
+                                    "matcher": {
+                                        "type": "css",
+                                        "target": {
+                                            "selector": "input[name='functional'] ~ span",
+                                            "textFilter": [
+                                                "On"
+                                            ]
+                                        }
+                                    },
+                                    "toggleAction": {
+                                        "type": "click",
+                                        "target": {
+                                            "selector": "input[name='functional']"
+                                        }
+                                    },
+                                    "type": "A"
+                                }
+                            ]
+                        },
+                        {
                             "type": "click",
                             "target": {
                                 "selector": "#fides-tab-purposes"
